@@ -18,28 +18,33 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-const title = "AdoreYou — Create a one-of-a-kind song for someone you love";
+const title = "AdoreYou — Custom Song Gifts Made From Your Memories";
 const description =
-  "Pick an occasion, share your memories, and we turn them into an original song — a gift they'll never forget.";
+  "Personalized song gifts for birthdays, weddings, anniversaries, Mother's Day and Father's Day. Share your memories, get an original song in minutes. From $20.";
 
 export const metadata: Metadata = {
   // || not ?? — the env var exists but is empty until deployment is configured
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"
   ),
-  title,
+  // Child pages set a bare title; the template appends the brand so every
+  // SERP result is attributable to AdoreYou.
+  title: { default: title, template: "%s — AdoreYou" },
   description,
+  applicationName: "AdoreYou",
   openGraph: {
     title,
     description,
     siteName: "AdoreYou",
     type: "website",
     locale: "en_AU",
+    images: [{ url: "/hero-2.png", width: 1901, height: 867, alt: title }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
+    images: ["/hero-2.png"],
   },
   verification: {
     google: "B-eD8XN-IVp6BPlNYiAm01uAGbOVbay35aSm_5ivtZU",

@@ -9,7 +9,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
 import Button from '@/components/ui/Button';
-import DeliveryCalendar from '@/components/DeliveryCalendar';
 
 // Sender name saved from the last gift sent on this device. Read lazily
 // at state init — guarded for the server render, where the modal is closed
@@ -39,7 +38,6 @@ type CreatedGift = {
   link: string;
   accessCode: string;
   emailSent: boolean;
-  deliverAt: string | null;
 };
 
 const MAX_VOICE_SECONDS = 60;
@@ -150,10 +148,6 @@ export default function GiftModal({
     () => tracks?.find((t) => t.selected)?.index ?? null
   );
 
-  // Delivery moment — now, or a scheduled unwrap (email + page unlock).
-  const [deliverMode, setDeliverMode] = useState<'now' | 'schedule'>('now');
-  const [deliverAt, setDeliverAt] = useState('');
-
   // Optional photo
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
@@ -255,9 +249,6 @@ export default function GiftModal({
       if (tracks && tracks.length > 1 && trackIndex !== null) {
         form.set('trackIndex', String(trackIndex));
       }
-      if (deliverMode === 'schedule' && deliverAt) {
-        form.set('deliverAt', new Date(deliverAt).toISOString());
-      }
       if (photoFile) form.set('photo', photoFile);
       if (voiceBlob) {
         form.set(
@@ -310,14 +301,9 @@ export default function GiftModal({
     : '';
   const whatsappText = created ? giftShareText(giftUrl, created.accessCode) : '';
 
-  const scheduleValid =
-    deliverMode === 'now' ||
-    (deliverAt !== '' && new Date(deliverAt).getTime() > Date.now());
-
   const canSubmit =
     senderName.trim() &&
     recipientEmail.trim() &&
-    scheduleValid &&
     !submitting;
 
   return (
@@ -349,11 +335,9 @@ export default function GiftModal({
                   Their gift is <span className="italic text-accent">ready</span>
                 </h2>
                 <p className="mt-2 text-sm text-ink/60">
-                  {created.deliverAt
-                    ? `We'll email ${recipientName}'s gift on ${new Date(created.deliverAt).toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' })} — the page stays sealed until then.`
-                    : created.emailSent
-                      ? `We emailed ${recipientName}'s gift — here's everything again in case you want to deliver it yourself too.`
-                      : `Send ${recipientName} the link and code below — the song reveals when they enter it.`}
+                  {created.emailSent
+                    ? `We emailed ${recipientName}'s gift — here's everything again in case you want to deliver it yourself too.`
+                    : `Send ${recipientName} the link and code below — the song reveals when they enter it.`}
                 </p>
 
                 <div className="mt-6">
@@ -510,40 +494,6 @@ export default function GiftModal({
                       placeholder="We'll deliver their gift beautifully by email"
                       className={inputClasses}
                     />
-                  </div>
-
-                  {/* Delivery moment */}
-                  <div>
-                    <p className="mb-1.5 text-sm font-medium">When should it arrive?</p>
-                    <div className="flex gap-2">
-                      {(['now', 'schedule'] as const).map((mode) => (
-                        <button
-                          key={mode}
-                          type="button"
-                          onClick={() => setDeliverMode(mode)}
-                          aria-pressed={deliverMode === mode}
-                          className={`rounded-full border px-4 py-2 text-sm transition-colors duration-200 ${
-                            deliverMode === mode
-                              ? 'border-accent bg-accent text-white'
-                              : 'border-ink/15 bg-white hover:border-ink/40'
-                          }`}
-                        >
-                          {mode === 'now' ? 'Right now' : 'Pick the moment'}
-                        </button>
-                      ))}
-                    </div>
-                    {deliverMode === 'schedule' && (
-                      <div className="mt-3">
-                        <DeliveryCalendar
-                          value={deliverAt}
-                          onChange={setDeliverAt}
-                        />
-                        <p className="mt-1.5 text-xs text-ink/50">
-                          The email arrives and the gift unwraps at this moment
-                          — perfect for the morning of the big day.
-                        </p>
-                      </div>
-                    )}
                   </div>
 
                   {/* Optional photo */}

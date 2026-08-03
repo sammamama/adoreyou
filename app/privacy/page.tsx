@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 
 export const metadata: Metadata = {
-  title: 'Privacy policy — AdoreYou',
+  title: 'Privacy policy',
   description:
     'What AdoreYou collects, why, who we share it with, and how to get your data deleted.',
   alternates: { canonical: '/privacy' },

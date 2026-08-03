@@ -1,0 +1,34 @@
+export const HOME_FAQS: { q: string; a: string }[] = [
+  {
+    q: 'What is a custom song gift?',
+    a: 'A song written about one specific person, from memories you supply. You answer guided questions about them, those answers become original lyrics you can read and edit, and the lyrics are recorded as a full song in a genre you choose. Nobody else has it, and it did not exist before you ordered it.',
+  },
+  {
+    q: 'How much does a personalized song cost?',
+    a: 'A song is $20 USD, shown in your local currency at checkout. That includes original lyrics, a full song, two versions to preview, an MP3 download you keep forever, and a gift reveal page. Optional add-ons — a longer song, a second genre — are priced separately at checkout.',
+  },
+  {
+    q: 'How long does it take to make a song?',
+    a: 'A few minutes. There is no queue to wait on, so a gift you remembered the morning of is still doable.',
+  },
+  {
+    q: 'What is a good gift for a friend?',
+    a: 'A custom song made from your memories together is a personal, one-of-a-kind gift for a friend. AdoreYou turns your shared stories and inside jokes into an original song for $20 — something they cannot get anywhere else.',
+  },
+  {
+    q: 'What is the best birthday gift?',
+    a: 'An original song written about the person is a memorable birthday gift. AdoreYou creates a one-of-a-kind birthday song from your memories, ready to replay every year, starting at $20.',
+  },
+  {
+    q: "What should I get for Mother's Day?",
+    a: "A song made just for her is a Mother's Day gift she will not have heard before. AdoreYou turns your memories into an original song for $20 — a keepsake, not just a card.",
+  },
+  {
+    q: 'Can the song be in another language?',
+    a: 'Songs can be written and sung in English, Hindi or Dutch.',
+  },
+  {
+    q: 'Do I own the song?',
+    a: 'You get an MP3 download that is yours to keep, play, and share. Pay once — there is no subscription and nothing expires.',
+  },
+];

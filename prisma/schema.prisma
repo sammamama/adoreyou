@@ -48,7 +48,6 @@ model Gift {
   trackIndex      Int? // which unlocked track this gift plays — null = the song's selected track
   accessCode      String // 4-digit code, unique per gift
   sentAt          DateTime?
-  deliverAt       DateTime? // scheduled unwrap moment — email sends + page unlocks then; null = immediate
   photoKey        String? // S3 key — optional sender photo shown on the reveal page
   photoMime       String?
   voiceKey        String? // S3 key — optional short voice message from the sender

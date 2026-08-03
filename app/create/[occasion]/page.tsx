@@ -16,14 +16,12 @@ export async function generateMetadata({
   const occasion = getOccasion(slug);
   if (!occasion) return {};
 
-  const title = `${occasion.name} Song Gift — AdoreYou`;
+  const title = `${occasion.name} Song Gift`;
   const description = `${occasion.description} An original song made from your memories — the perfect ${occasion.name.toLowerCase()} gift, starting at $20.`;
 
-  return {
-    title,
-    description,
-    alternates: { canonical: `/create/${slug}` },
-  };
+  // No canonical — this page is noindex, and the indexable equivalent is
+  // /songs/[occasion]. A canonical on a noindex page is a conflicting signal.
+  return { title, description };
 }
 
 export default async function CreateOccasionPage({

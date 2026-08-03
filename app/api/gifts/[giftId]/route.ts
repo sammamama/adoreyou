@@ -45,17 +45,11 @@ export async function GET(
     );
   }
 
-  // Scheduled gifts stay sealed until their moment — the entry screen shows
-  // a countdown instead of the code pad.
-  const locked = !!gift.deliverAt && gift.deliverAt.getTime() > Date.now();
-
   return NextResponse.json({
     data: {
       recipientName: gift.song.recipientName,
       occasion: gift.song.occasion,
       senderName: gift.senderName,
-      locked,
-      unwrapsAt: locked ? gift.deliverAt!.toISOString() : null,
     },
     error: null,
   });
@@ -106,17 +100,6 @@ export async function POST(
     return NextResponse.json(
       { data: null, error: 'Gift not found.' },
       { status: 404 }
-    );
-  }
-
-  // Server-enforced countdown — the right code doesn't open a sealed gift.
-  if (gift.deliverAt && gift.deliverAt.getTime() > Date.now()) {
-    return NextResponse.json(
-      {
-        data: null,
-        error: 'This gift isn’t ready to unwrap yet — come back at its moment.',
-      },
-      { status: 403 }
     );
   }
 

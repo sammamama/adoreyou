@@ -12,7 +12,7 @@ import MySongsDashboard, {
 import type { Track } from '@/types';
 
 export const metadata = {
-  title: 'Your songs — AdoreYou',
+  title: 'Your songs',
   robots: { index: false, follow: false },
 };
 

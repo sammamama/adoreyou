@@ -3,7 +3,7 @@ import Navbar from '@/components/Navbar';
 import PricingSection from '@/components/PricingSection';
 
 export const metadata: Metadata = {
-  title: 'Pricing — AdoreYou',
+  title: 'Pricing',
   description:
     'One song, one price — $20 USD, shown in your local currency at checkout. Pay once, keep it forever. No subscriptions.',
   alternates: { canonical: '/pricing' },

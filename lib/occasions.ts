@@ -76,6 +76,8 @@ const PROMPT_CURATION: Record<OccasionSlug, number[]> = {
   'mothers-day': [2, 4, 5, 7, 8, 9, 13, 14, 16, 17],
   graduation: [1, 2, 3, 7, 8, 9, 10, 14, 15, 17],
   memorial: [2, 4, 5, 8, 9, 10, 12, 14, 16, 18],
+  valentines: [1, 5, 7, 8, 10, 12, 13, 14, 15, 16],
+  'just-because': [2, 3, 4, 5, 10, 11, 12, 13, 14, 16],
   friendship: [1, 3, 6, 8, 10, 11, 12, 13, 15, 17],
   'thank-you': [2, 3, 4, 5, 7, 9, 10, 14, 15, 16],
 };
@@ -132,6 +134,17 @@ export const OCCASIONS: Occasion[] = [
       'https://d8j0ntlcm91z4.cloudfront.net/user_2wz19UwQVw85l2M9dxCWfoUPw1S/hf_20260708_132403_d60ea5d7-0302-4361-bad0-f5b0eb55afd2.mp4',
     posterUrl:
       'https://d8j0ntlcm91z4.cloudfront.net/user_2wz19UwQVw85l2M9dxCWfoUPw1S/hf_20260708_132316_04710536-dec1-42f6-9361-b008921abb93_min.webp',
+  },
+  {
+    slug: 'valentines',
+    name: "Valentine's Day",
+    description: 'The love song they assumed was only ever about other people.',
+    prompts: promptsFor('valentines'),
+    theme: {
+      colors: ['#000000', '#9f1239', '#f75092', '#e11d48'],
+      accent: '#F43F5E',
+    },
+    defaultMood: 'romantic',
   },
   {
     slug: 'fathers-day',
@@ -222,6 +235,17 @@ export const OCCASIONS: Occasion[] = [
       'https://d8j0ntlcm91z4.cloudfront.net/user_2wz19UwQVw85l2M9dxCWfoUPw1S/hf_20260708_133648_590f12b2-5750-437c-8005-c38939d47d61.mp4',
     posterUrl:
       'https://d8j0ntlcm91z4.cloudfront.net/user_2wz19UwQVw85l2M9dxCWfoUPw1S/hf_20260708_133605_b37ab580-6142-4f71-8afe-e529c9960719_min.webp',
+  },
+  {
+    slug: 'just-because',
+    name: 'Just Because',
+    description: 'No date, no reason — they should just hear it.',
+    prompts: promptsFor('just-because'),
+    theme: {
+      colors: ['#1c1917', '#f472b6', '#9f50d3', '#c084fc'],
+      accent: '#A855F7',
+    },
+    defaultMood: 'dreamy',
   },
 ];
 

@@ -22,6 +22,8 @@ export type OccasionSlug =
   | 'mothers-day'
   | 'graduation'
   | 'memorial'
+  | 'valentines'
+  | 'just-because'
   | 'friendship'
   | 'thank-you';
 

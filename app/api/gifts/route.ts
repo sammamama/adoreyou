@@ -6,8 +6,7 @@
 // sharing of an existing gift stays free.
 //
 // Multipart FormData: text fields + optional photo / voice note (uploaded to
-// S3, keys stored on the gift row). deliverAt in the future defers the
-// delivery email to the cron route and locks the reveal page until then.
+// S3, keys stored on the gift row).
 
 import { NextRequest, NextResponse } from 'next/server';
 import { Prisma } from '@prisma/client';
@@ -21,7 +20,6 @@ import type { Track } from '@/types';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_PHOTO_BYTES = 3 * 1024 * 1024; // Vercel body limit is 4.5MB total
 const MAX_VOICE_BYTES = 2 * 1024 * 1024;
-const MAX_SCHEDULE_MS = 365 * 24 * 60 * 60 * 1000; // 1 year out
 
 function field(form: FormData, name: string): string | undefined {
   const v = form.get(name);
@@ -64,27 +62,6 @@ export async function POST(req: NextRequest) {
       { data: null, error: 'That recipient email doesn’t look right.' },
       { status: 400 }
     );
-  }
-
-  // Scheduled unwrap moment — optional; must be in the future, within a year.
-  const deliverAtRaw = field(form, 'deliverAt');
-  let deliverAt: Date | null = null;
-  if (deliverAtRaw) {
-    deliverAt = new Date(deliverAtRaw);
-    if (Number.isNaN(deliverAt.getTime())) {
-      return NextResponse.json(
-        { data: null, error: 'That delivery time doesn’t look right.' },
-        { status: 400 }
-      );
-    }
-    if (deliverAt.getTime() <= Date.now()) {
-      deliverAt = null; // "now" — treat as immediate
-    } else if (deliverAt.getTime() > Date.now() + MAX_SCHEDULE_MS) {
-      return NextResponse.json(
-        { data: null, error: 'Pick a delivery time within the next year.' },
-        { status: 400 }
-      );
-    }
   }
 
   // Optional media
@@ -230,7 +207,6 @@ export async function POST(req: NextRequest) {
             trackIndex,
             recipientEmail,
             accessCode: generateAccessCode(gifts.map((g) => g.accessCode)),
-            deliverAt,
             photoKey,
             photoMime: photoFile?.type ?? null,
             voiceKey,
@@ -264,42 +240,39 @@ export async function POST(req: NextRequest) {
   }
   const accessCode = gift.accessCode;
 
-  // Immediate gifts email now (best-effort — the gift and its credit already
-  // exist, and the creator still gets the link + code to deliver manually).
-  // Scheduled gifts are sent by /api/cron/deliver-gifts at deliverAt.
+  // Email now (best-effort — the gift and its credit already exist, and the
+  // creator still gets the link + code to deliver manually).
   let emailSent = false;
-  if (!deliverAt) {
-    try {
-      await sendGiftDeliveryEmail({
-        to: recipientEmail,
-        senderName,
-        giftId: gift.id,
-        accessCode,
-        personalMessage,
-        occasion: song.occasion,
-      });
-      await prisma.gift.update({
-        where: { id: gift.id },
-        data: { sentAt: new Date() },
-      });
-      emailSent = true;
-      // Confirmation to the creator — best-effort, never fails the request.
-      if (song.email) {
-        try {
-          await sendGiftSentEmail({
-            to: song.email,
-            recipientEmail,
-            giftId: gift.id,
-            accessCode,
-            occasion: song.occasion,
-          });
-        } catch (err) {
-          console.error(`gift sent email failed for gift ${gift.id}:`, err);
-        }
+  try {
+    await sendGiftDeliveryEmail({
+      to: recipientEmail,
+      senderName,
+      giftId: gift.id,
+      accessCode,
+      personalMessage,
+      occasion: song.occasion,
+    });
+    await prisma.gift.update({
+      where: { id: gift.id },
+      data: { sentAt: new Date() },
+    });
+    emailSent = true;
+    // Confirmation to the creator — best-effort, never fails the request.
+    if (song.email) {
+      try {
+        await sendGiftSentEmail({
+          to: song.email,
+          recipientEmail,
+          giftId: gift.id,
+          accessCode,
+          occasion: song.occasion,
+        });
+      } catch (err) {
+        console.error(`gift sent email failed for gift ${gift.id}:`, err);
       }
-    } catch (err) {
-      console.error(`gift delivery email failed for gift ${gift.id}:`, err);
     }
+  } catch (err) {
+    console.error(`gift delivery email failed for gift ${gift.id}:`, err);
   }
 
   return NextResponse.json({
@@ -308,7 +281,6 @@ export async function POST(req: NextRequest) {
       link: `/gift/${gift.id}`,
       accessCode,
       emailSent,
-      deliverAt: deliverAt?.toISOString() ?? null,
       giftCredits: creditsRemaining - 1,
     },
     error: null,

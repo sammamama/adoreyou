@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 
 export const metadata: Metadata = {
-  title: 'Terms of service — AdoreYou',
+  title: 'Terms of service',
   description:
     'The terms governing your use of AdoreYou: licensing, refunds, acceptable use, and liability.',
   alternates: { canonical: '/terms' },

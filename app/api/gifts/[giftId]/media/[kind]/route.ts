@@ -1,6 +1,5 @@
 // Sender media on the gift page (photo / voice note) — code-gated exactly
-// like the download route: the URL only works with the gift's access code,
-// and never before a scheduled gift's unwrap moment.
+// like the download route: the URL only works with the gift's access code.
 
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
@@ -34,13 +33,6 @@ export async function GET(
       { status: 404 }
     );
   }
-  if (gift.deliverAt && gift.deliverAt.getTime() > Date.now()) {
-    return NextResponse.json(
-      { data: null, error: 'This gift isn’t ready to unwrap yet.' },
-      { status: 403 }
-    );
-  }
-
   const key = kind === 'photo' ? gift.photoKey : gift.voiceKey;
   const mime = kind === 'photo' ? gift.photoMime : gift.voiceMime;
   if (!key || !mime) {

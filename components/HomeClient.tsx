@@ -1,9 +1,10 @@
 'use client';
 
 import { motion, useReducedMotion } from 'motion/react';
-import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import ExamplesCarousel from '@/components/ExamplesCarousel';
+import Footer from '@/components/Footer';
+import HomeContent from '@/components/HomeContent';
 import HowItWorks from '@/components/HowItWorks';
 import Navbar from '@/components/Navbar';
 import OccasionCard from '@/components/OccasionCard';
@@ -105,31 +106,10 @@ export default function HomeClient() {
           )}
         </section>
 
+        <HomeContent />
       </main>
 
-      <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-8 text-sm text-ink/40">
-        <span>AdoreYou — songs for the people you love</span>
-        <span className="flex flex-wrap items-center gap-4">
-          <Link
-            href="/privacy"
-            className="underline underline-offset-4 transition-colors duration-200 hover:text-ink/70"
-          >
-            Privacy
-          </Link>
-          <Link
-            href="/terms"
-            className="underline underline-offset-4 transition-colors duration-200 hover:text-ink/70"
-          >
-            Terms
-          </Link>
-          <Link
-            href="/my-songs"
-            className="underline underline-offset-4 transition-colors duration-200 hover:text-ink/70"
-          >
-            Find my songs
-          </Link>
-        </span>
-      </footer>
+      <Footer />
     </div>
   );
 }

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!gift) {
     return {
-      title: 'Someone made you a song — AdoreYou',
+      title: { absolute: 'Someone made you a song — AdoreYou' },
       description:
         'A one-of-a-kind song, made just for you. Enter your code to open it.',
       robots,
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         : `A one-of-a-kind song from ${gift.senderName}, made just for you. Enter your code to open it.`;
 
   return {
-    title,
+    title: { absolute: title },
     description,
     robots,
     openGraph: { title, description, type: 'website' },

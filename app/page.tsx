@@ -1,8 +1,10 @@
 // Server wrapper for the homepage: owns the canonical URL and JSON-LD
-// structured data (Organization + Product). All UI lives in HomeClient.
+// structured data (Organization + WebSite + Product + FAQPage). All UI lives
+// in HomeClient.
 
 import type { Metadata } from 'next';
 import HomeClient from '@/components/HomeClient';
+import { HOME_FAQS } from '@/lib/home-content';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -10,13 +12,30 @@ export const metadata: Metadata = {
 
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 
+// Profile URLs for the brand, used as schema.org sameAs. These are the main
+// signal that tells Google "AdoreYou" is a company and not just the Harry
+// Styles lyric — keep it filled in and current.
+const SAME_AS: string[] = [];
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: 'AdoreYou',
+    alternateName: 'Adore You',
     url: baseUrl,
     logo: `${baseUrl}/logo.png`,
+    description:
+      'AdoreYou makes personalized song gifts — original songs written from your memories of someone, recorded and delivered in minutes.',
+    email: 'hello@adoreyou.app',
+    ...(SAME_AS.length > 0 && { sameAs: SAME_AS }),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'AdoreYou',
+    alternateName: 'AdoreYou custom song gifts',
+    url: baseUrl,
   },
   {
     '@context': 'https://schema.org',
@@ -37,32 +56,11 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: "What's a good gift for a friend?",
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: "A custom song made from your memories together is a personal, one-of-a-kind gift for a friend. AdoreYou turns your shared stories into an original song for $20 — something they can't get anywhere else.",
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is the best birthday gift?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'An original song written about the person is a memorable birthday gift. AdoreYou creates a one-of-a-kind birthday song from your memories, ready to replay every year, starting at $20.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: "What should I get for Mother's Day?",
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: "A song made just for her is a Mother's Day gift she won't have heard before. AdoreYou turns your memories into an original song for $20 — a keepsake, not just a card.",
-        },
-      },
-    ],
+    mainEntity: HOME_FAQS.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a },
+    })),
   },
 ];
 
