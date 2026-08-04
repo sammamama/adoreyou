@@ -4,7 +4,7 @@
 
 import type { Metadata } from 'next';
 import HomeClient from '@/components/HomeClient';
-import { HOME_FAQS } from '@/lib/home-content';
+import { HOME_FAQ_PREVIEW } from '@/lib/home-content';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -12,9 +12,6 @@ export const metadata: Metadata = {
 
 const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
 
-// Profile URLs for the brand, used as schema.org sameAs. These are the main
-// signal that tells Google "AdoreYou" is a company and not just the Harry
-// Styles lyric — keep it filled in and current.
 const SAME_AS: string[] = [];
 
 const jsonLd = [
@@ -28,6 +25,20 @@ const jsonLd = [
     description:
       'AdoreYou makes personalized song gifts — original songs written from your memories of someone, recorded and delivered in minutes.',
     email: 'hello@adoreyou.app',
+    knowsAbout: [
+      'personalized song gifts',
+      'custom songs written from personal memories',
+      'birthday gift ideas',
+      'wedding first dance songs',
+      'anniversary gift ideas',
+      "Mother's Day gifts",
+      "Father's Day gifts",
+      'graduation gifts',
+      'memorial and tribute songs',
+      'gifts for a best friend',
+      "Valentine's Day gifts",
+      'teacher appreciation gifts',
+    ],
     ...(SAME_AS.length > 0 && { sameAs: SAME_AS }),
   },
   {
@@ -36,13 +47,15 @@ const jsonLd = [
     name: 'AdoreYou',
     alternateName: 'AdoreYou custom song gifts',
     url: baseUrl,
+    description:
+      'Personalized song gifts written from your memories of one person — $20 USD, ready in minutes, delivered as an MP3 and a private gift reveal page.',
   },
   {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: 'AdoreYou custom song',
     description:
-      'An original, one-of-a-kind song made from your memories — a personalized gift for birthdays, weddings, anniversaries, and more.',
+      'An original, personalized song made from your memories — a personalized gift for birthdays, weddings, anniversaries, and more.',
     brand: { '@type': 'Brand', name: 'AdoreYou' },
     image: `${baseUrl}/logo.png`,
     offers: {
@@ -56,7 +69,7 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: HOME_FAQS.map((faq) => ({
+    mainEntity: HOME_FAQ_PREVIEW.map((faq) => ({
       '@type': 'Question',
       name: faq.q,
       acceptedAnswer: { '@type': 'Answer', text: faq.a },

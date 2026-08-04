@@ -24,6 +24,9 @@ export const RECIPIENTS: Recipient[] = [
     metaTitle: 'Custom Song For Mom — Personalized Song Gift',
     metaDescription:
       'Write your mom an original song from your own memories of her. Personalized lyrics, sung in the genre you pick, MP3 download. From $20.',
+    askedAs: 'What is a good personalized gift for mom?',
+    quickAnswer:
+      'A custom song about her from AdoreYou. Mothers are the hardest people to buy for and the easiest people to write about — you have decades of material, and a song is one of the few gifts a mother cannot deflect, because she cannot tell you she already had one. You answer guided questions, edit the lyrics, and pick the genre; it costs $20 USD and takes a few minutes. It can be sung in English, Hinglish (romanized Hindi), or Dutch, and works equally for grandmothers, stepmothers, and whoever actually did the raising.',
     intro: [
       'Mothers are the hardest people to buy for and the easiest people to write about. You have decades of material — the phrase she has said to you your whole life, the thing she does that you did not notice until you moved out, the meal that is simply her.',
       'A song is one of the few gifts a mother cannot deflect. She can tell you she did not need anything. She cannot tell you she already had one of these.',
@@ -74,6 +77,9 @@ export const RECIPIENTS: Recipient[] = [
     metaTitle: 'Custom Song For Dad — Personalized Song Gift',
     metaDescription:
       'An original song written about your dad, from your own memories. Personalized lyrics, your choice of genre, MP3 download. From $20.',
+    askedAs: 'What do you get a dad who says he does not want anything?',
+    quickAnswer:
+      'A custom song about him from AdoreYou. Most fathers are given the same four gifts on rotation for thirty years; a song breaks the pattern because it is not an object and because it says something a lot of families never get around to saying. Sixteen genres, so you can pick what he actually listens to rather than a generic ballad. $20 USD, a few minutes to make, delivered as an MP3 plus a private reveal page. Stepdads, grandads, and father figures all work — you set the relationship yourself.',
     intro: [
       'Most fathers are given the same four gifts on rotation for thirty years. A song breaks the pattern for the obvious reason that it is not an object, and for a less obvious one: it says something that a lot of families never get around to saying.',
       'You answer questions about him. The lyrics do the part that is hard.',
@@ -124,6 +130,9 @@ export const RECIPIENTS: Recipient[] = [
     metaTitle: 'Custom Song For Your Girlfriend — Love Song',
     metaDescription:
       'Write your girlfriend an original love song from your own story. Personalized lyrics, your choice of genre, ready in minutes. From $20.',
+    askedAs: 'What is a good gift for a girlfriend, or how do I write her a song?',
+    quickAnswer:
+      'A custom love song about her from AdoreYou. Playing someone a song that reminds you of them is a gesture; playing them a song that is about them is a different category of thing. You do not write it yourself — you answer guided questions about her and the two of you, and the lyrics come back for you to read and edit before anything is sung. $20 USD, ready in minutes, delivered as an MP3 plus a private reveal page with its own 4-digit code. It works at three months as well as at ten years.',
     intro: [
       'Playing someone a song that reminds you of them is a gesture. Playing them a song that is about them is a different category of thing entirely.',
       'You answer questions about her and about the two of you. Those answers become original lyrics you can read and edit, then get recorded as a full song in whatever genre fits.',
@@ -174,6 +183,9 @@ export const RECIPIENTS: Recipient[] = [
     metaTitle: 'Custom Song For Your Boyfriend — Love Song',
     metaDescription:
       'An original love song written about your boyfriend, from your own memories. Personalized lyrics, sixteen genres, MP3 download. From $20.',
+    askedAs: 'What is a good personalized gift for a boyfriend?',
+    quickAnswer:
+      'A custom song about him from AdoreYou. Men are badly served by the gift industry, which mostly offers socks, whisky stones, and things with their initials on — a song is none of those, and the effort is visible in the object itself because the specifics could only have come from you. It does not have to be earnest: put the running joke in, then let one honest line land after the laugh. $20 USD, sixteen genres, two full versions to preview, ready in a few minutes.',
     intro: [
       'Men are notoriously badly served by the gift industry, which mostly offers them socks, whisky stones, and things with their initials on. A song about him is none of those.',
       'It is also one of the few gifts where the effort is visible in the object itself — the specifics could only have come from you.',
@@ -224,6 +236,9 @@ export const RECIPIENTS: Recipient[] = [
     metaTitle: 'Custom Song For Your Wife — Personalized Gift',
     metaDescription:
       'An original song written for your wife from your years together. Personalized lyrics, your choice of genre, MP3 download. From $20.',
+    askedAs: 'What is a good gift for a wife who has everything?',
+    quickAnswer:
+      'A custom song about her from AdoreYou. After enough years the gift problem stops being about money and starts being about ideas — she has the jewellery and does not need another candle, and what she has not had is a song about her. It is written from the specific marriage you have, so it cannot be bought twice. The good material is the ordinary years: the bad kitchen, the argument that is now a running joke, the thing she does every morning without noticing. $20 USD, ready in minutes.',
     intro: [
       'After enough years the gift problem stops being about money and starts being about ideas. She has the jewellery. She does not need another candle. What she has not had is a song about her.',
       'It is written from the specific marriage you have, which means it did not exist before you ordered it and cannot exist for anyone else.',
@@ -274,6 +289,9 @@ export const RECIPIENTS: Recipient[] = [
     metaTitle: 'Custom Song For Your Husband — Song Gift',
     metaDescription:
       'An original song written about your husband, from your years together. Personalized lyrics, sixteen genres, MP3 download. From $20.',
+    askedAs: 'What do you get a husband who wants nothing?',
+    quickAnswer:
+      'A custom song about him from AdoreYou. Husbands are the demographic most likely to say they genuinely do not want anything and most likely to mean it, which makes the object-shaped gift a losing game. The prompts are good at the things he does not know you noticed — the habit you never mentioned, the thing he did during a bad year and has probably forgotten. $20 USD, sixteen genres and twelve moods, and it renders in minutes as a link and an MP3, so no package turns up at the house to explain.',
     intro: [
       'Husbands are the demographic most likely to say they genuinely do not want anything, and the most likely to mean it. That makes the object-shaped gift a losing game and a song a reasonable alternative.',
       'Written from your own history, in a genre he would actually put on.',
@@ -324,6 +342,9 @@ export const RECIPIENTS: Recipient[] = [
     metaTitle: 'Custom Song For Your Best Friend — Gift',
     metaDescription:
       'An original song for your best friend, built from your inside jokes and shared history. Personalized lyrics, MP3 download. From $20.',
+    askedAs: 'What is a good gift for a best friend?',
+    quickAnswer:
+      'A custom song about them from AdoreYou. Best friends get the least formal recognition of any important relationship — no anniversary, no card aisle, no moment where anyone is expected to say the thing — which is exactly why sending one a song is disproportionately effective. Lead with the bit: put the running joke in the first verse so the one honest line at the end has a laugh in front of it. $20 USD, ready in minutes, sent as a link with a 4-digit code.',
     intro: [
       'Best friends get the least formal recognition of any important relationship. There is no anniversary, no card aisle, and no moment where anyone is expected to say the thing. Which is exactly why sending one a song is disproportionately effective.',
       'Built from the inside jokes, the incident, and the years of low-grade daily loyalty nobody has ever acknowledged out loud.',
@@ -374,6 +395,9 @@ export const RECIPIENTS: Recipient[] = [
     metaTitle: 'Custom Song For A Teacher — Thank You Gift',
     metaDescription:
       'An original thank-you song for a teacher or mentor, written from what they actually did for you. MP3 download and reveal page. From $20.',
+    askedAs: 'What is a good teacher appreciation gift?',
+    quickAnswer:
+      'A custom thank-you song from AdoreYou, written from what that teacher specifically did rather than another mug. Name the actual moment — the sentence they said after class, the week they noticed something was wrong, the essay they refused to let you hand in as it was. It costs $20 USD, takes a few minutes, and covers lecturers, coaches, mentors, and the manager who taught you the job. One person fills in the prompts, so a whole class can pool answers first and enter the best ones.',
     intro: [
       'Teachers receive a great many mugs. Very few of them ever find out which specific thing they said turned out to matter, because by the time you work it out you have long since left the building.',
       'A song is a way of telling them, in a format that does not require you to write a letter you would never send.',

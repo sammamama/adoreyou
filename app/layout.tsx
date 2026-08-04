@@ -18,7 +18,7 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-const title = "AdoreYou — Custom Song Gifts Made From Your Memories";
+const title = "AdoreYou - A Song just for them.";
 const description =
   "Personalized song gifts for birthdays, weddings, anniversaries, Mother's Day and Father's Day. Share your memories, get an original song in minutes. From $20.";
 

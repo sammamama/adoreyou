@@ -1,3 +1,6 @@
+// The full set lives on /faq. The homepage shows HOME_FAQ_PREVIEW — the
+// questions somebody asks before they have decided anything — and links out
+// for the rest.
 export const HOME_FAQS: { q: string; a: string }[] = [
   {
     q: 'What is a custom song gift?',
@@ -6,6 +9,18 @@ export const HOME_FAQS: { q: string; a: string }[] = [
   {
     q: 'How much does a personalized song cost?',
     a: 'A song is $20 USD, shown in your local currency at checkout. That includes original lyrics, a full song, two versions to preview, an MP3 download you keep forever, and a gift reveal page. Optional add-ons — a longer song, a second genre — are priced separately at checkout.',
+  },
+  {
+    q: 'Can I hear the song before I pay?',
+    a: 'Yes. Both versions are rendered first and you hear a 30-second preview of each in your browser — the real song, with the real lyrics, not a sample. You only pay if one of them is worth giving. Nothing is charged to write or record it.',
+  },
+  {
+    q: "What if I don't like it?",
+    a: 'You hear it before you pay, so if neither version lands, you close the tab and nothing is charged. You can also edit the lyrics before recording, which is where most of the fixing happens. Once a song is unlocked it is yours and sales are final, except when a render fails — then we regenerate it or refund you.',
+  },
+  {
+    q: 'Is this a real song or AI-generated?',
+    a: 'Both. The lyrics come from your memories and the recording is made by AI music models, so a real, full-length, studio-quality track exists at the end of it — one that is unique to the person it is about and did not exist before you ordered it. No stock track, no template with a name dropped in.',
   },
   {
     q: 'How long does it take to make a song?',
@@ -32,3 +47,5 @@ export const HOME_FAQS: { q: string; a: string }[] = [
     a: 'You get an MP3 download that is yours to keep, play, and share. Pay once — there is no subscription and nothing expires.',
   },
 ];
+
+export const HOME_FAQ_PREVIEW = HOME_FAQS.slice(0, 6);

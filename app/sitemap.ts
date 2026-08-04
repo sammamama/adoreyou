@@ -18,6 +18,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
+    {
+      url: `${baseUrl}/gift-ideas`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
     ...OCCASIONS.map((occasion) => ({
       url: `${baseUrl}/songs/${occasion.slug}`,
       lastModified,
@@ -38,6 +44,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/pricing`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/faq`,
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.7,

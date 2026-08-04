@@ -5,9 +5,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import FaqAccordion from '@/components/FaqAccordion';
 import Footer from '@/components/Footer';
 import HowItWorks from '@/components/HowItWorks';
 import Navbar from '@/components/Navbar';
+import QuickAnswer from '@/components/QuickAnswer';
 import Button from '@/components/ui/Button';
 import { getOccasion } from '@/lib/occasions';
 import { getRecipient, RECIPIENTS } from '@/lib/recipients';
@@ -86,7 +88,12 @@ export default async function RecipientLandingPage({
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: recipient.faqs.map((faq) => ({
+      // askedAs leads: it is the phrasing people actually type, and its answer
+      // is the one written to stand on its own when quoted.
+      mainEntity: [
+        { q: recipient.askedAs, a: recipient.quickAnswer },
+        ...recipient.faqs,
+      ].map((faq) => ({
         '@type': 'Question',
         name: faq.q,
         acceptedAnswer: { '@type': 'Answer', text: faq.a },
@@ -130,6 +137,8 @@ export default async function RecipientLandingPage({
           </div>
         </header>
 
+        <QuickAnswer question={recipient.askedAs} answer={recipient.quickAnswer} />
+
         <figure className="mt-16 max-w-2xl border-l-2 border-accent/40 pl-6">
           <blockquote className="space-y-1 font-serif text-2xl italic leading-snug">
             {recipient.lyricExample.lines.map((line) => (
@@ -158,14 +167,7 @@ export default async function RecipientLandingPage({
           <h2 className="font-serif text-3xl sm:text-4xl">
             Common <span className="italic text-accent">questions</span>
           </h2>
-          <dl className="mt-8 max-w-3xl space-y-6">
-            {recipient.faqs.map((faq) => (
-              <div key={faq.q} className="border-b border-ink/10 pb-6">
-                <dt className="font-serif text-xl">{faq.q}</dt>
-                <dd className="mt-2 leading-relaxed text-ink/70">{faq.a}</dd>
-              </div>
-            ))}
-          </dl>
+          <FaqAccordion items={recipient.faqs} />
         </section>
 
         <section className="mt-16 rounded-3xl border border-ink/10 bg-white p-8 text-center sm:p-12">

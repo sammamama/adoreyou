@@ -46,6 +46,9 @@ export default function Footer() {
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <span>AdoreYou — songs for the people you love</span>
         <span className="flex flex-wrap items-center gap-4">
+          <Link href="/gift-ideas" className={linkClass}>
+            Gift ideas
+          </Link>
           <Link href="/how-it-works" className={linkClass}>
             How it works
           </Link>

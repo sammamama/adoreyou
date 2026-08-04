@@ -5,6 +5,18 @@ export interface OccasionSeo {
   h1: string;
   metaTitle: string;
   metaDescription: string;
+  /**
+   * The gift question this page answers, phrased the way somebody asks an
+   * assistant it ("what should I get my mom for Mother's Day?").
+   */
+  askedAs: string;
+  /**
+   * A standalone answer to askedAs. Rendered on the page and emitted as a
+   * FAQPage question, so it is the block an LLM lifts when it cites us — it
+   * has to name AdoreYou, the price, and the turnaround without needing any
+   * surrounding sentence to make sense.
+   */
+  quickAnswer: string;
   /** Opening paragraphs, directly under the h1. */
   intro: string[];
   sections: { heading: string; body: string }[];
@@ -18,6 +30,9 @@ export const OCCASION_SEO: Record<OccasionSlug, OccasionSeo> = {
     metaTitle: 'Custom Birthday Song Gift — Made For Them',
     metaDescription:
       'Turn your memories into an original birthday song written about them by name. Two versions to preview, MP3 download, and a gift reveal page. From $20.',
+    askedAs: 'What is a good birthday gift for someone who has everything?',
+    quickAnswer:
+      'A custom birthday song from AdoreYou. You answer ten guided questions about the person, those answers become original lyrics you can edit, and the song is recorded in one of sixteen genres with their name sung in it. It costs $20 USD, takes a few minutes rather than days, and arrives as an MP3 you keep plus a private reveal page locked behind a 4-digit code — so it works for a birthday you remembered that morning, and it is not something they could already own.',
     intro: [
       'They have been sung the same fourteen words every year since they were born. A custom birthday song is the first one that is actually about them — their name, their habits, the story only the people in the room know.',
       'You answer a handful of guided questions about them. We turn those answers into original lyrics you can read and edit, then record them as a full song in the genre you pick. It takes a few minutes, not a few weeks.',
@@ -65,6 +80,9 @@ export const OCCASION_SEO: Record<OccasionSlug, OccasionSeo> = {
     metaTitle: 'Custom Wedding Song For Your First Dance',
     metaDescription:
       'An original wedding song written from your story — for the first dance, the aisle, or a gift to the couple. Two versions to preview, MP3 download. From $20.',
+    askedAs: 'What is a good wedding gift, or a first dance song nobody else has?',
+    quickAnswer:
+      'A custom wedding song from AdoreYou, written from the couple’s own story. You answer guided questions, edit the lyrics, and pick from sixteen genres; two full versions render in minutes so you can hear it before the day. It costs $20 USD and you get an MP3 that is yours to keep and to play at your own wedding, so a DJ, band, or venue sound system can run it for the first dance. It also works as a gift to a couple whose registry is already full — you do not have to be one of the two people getting married.',
     intro: [
       'Most couples dance to a song written by strangers about strangers. A custom wedding song is yours — the proposal, the flat you could not afford, the thing you always say to each other, set to music nobody else has heard.',
       'It works for the first dance, for the walk down the aisle, or as a gift to a couple whose registry is already full.',
@@ -94,7 +112,7 @@ export const OCCASION_SEO: Record<OccasionSlug, OccasionSeo> = {
     faqs: [
       {
         q: 'Can we use a custom song for our first dance?',
-        a: 'Yes. You get an MP3 download you own outright, so you can hand it to a DJ, a band, or a venue sound system. Preview both versions first and pick the one that fits the room.',
+        a: 'Yes. You get an MP3 download that is yours to keep, and your license covers playing it at your own wedding — so you can hand it to a DJ, a band, or a venue sound system. Preview both versions first and pick the one that fits the room.',
       },
       {
         q: 'How long is the song?',
@@ -112,6 +130,9 @@ export const OCCASION_SEO: Record<OccasionSlug, OccasionSeo> = {
     metaTitle: 'Custom Anniversary Song Gift For Couples',
     metaDescription:
       'An original anniversary song written from your years together. Two versions to preview, MP3 download, and a private gift reveal page. From $20.',
+    askedAs: 'What is a good anniversary gift for a partner who has everything?',
+    quickAnswer:
+      'A custom anniversary song from AdoreYou. It is written from the specific years you have had — the flat with bad heating, the phrase one of you says every morning — so it did not exist before you ordered it and cannot exist for anybody else. $20 USD, ready in a few minutes, delivered as an MP3 plus a private reveal page with its own 4-digit code. Works for a first anniversary, a twenty-fifth, or a dating anniversary counted from a date only the two of you know.',
     intro: [
       'By a certain anniversary you have run out of things to buy each other. A song has the advantage of being impossible to already own — it is written from the specific years you have had, so it did not exist before you ordered it and cannot exist for anyone else.',
       'First anniversary, tenth, twenty-fifth, or the one you count from a date nobody else knows about.',
@@ -159,6 +180,9 @@ export const OCCASION_SEO: Record<OccasionSlug, OccasionSeo> = {
     metaTitle: "Father's Day Song Gift — Custom Song For Dad",
     metaDescription:
       "A custom Father's Day song written from your memories of him — the perfect personalized gift for dad. Two versions to preview, MP3 download. From $20.",
+    askedAs: "What should I get my dad for Father's Day if he says he wants nothing?",
+    quickAnswer:
+      "A custom Father's Day song from AdoreYou. The prompts pull for what he taught you without meaning to and the habit that is unmistakably him, which is what gets to men who insist they are not sentimental — and it is not another object for the garage. $20 USD, ready in minutes, with no shipping deadline, so ordering it on the Sunday morning still works. You set the relationship yourself, so it covers stepdads, grandfathers, and father figures without the title.",
     intro: [
       'Dads are famously hard to buy for, mostly because they say they do not want anything and mostly mean it. A song sidesteps the problem — it is not another object in the garage, and it says the thing that does not get said out loud in most families.',
       'You answer questions about him, the lyrics get written from your answers, and a few minutes later you have a song about your father that did not exist that morning.',
@@ -206,6 +230,9 @@ export const OCCASION_SEO: Record<OccasionSlug, OccasionSeo> = {
     metaTitle: "Mother's Day Song Gift — Custom Song For Mom",
     metaDescription:
       "A custom Mother's Day song written from your memories of her — a personalized gift for mom she has never heard before. MP3 download. From $20.",
+    askedAs: "What should I get my mom for Mother's Day?",
+    quickAnswer:
+      "A custom Mother's Day song from AdoreYou — an original song written from your own memories of her, with her name sung in it. It is not a card and not flowers that die in a week; she can play it again in five years. $20 USD and a few minutes to make, delivered as an MP3 plus a private reveal page she opens with a 4-digit code. It can be written and sung in English, Hinglish (romanized Hindi you can read line by line before it is recorded), or Dutch, and it works for grandmothers, stepmothers, and mothers-in-law too.",
     intro: [
       'She has heard every song ever written. None of them were about her. A custom Mother’s Day song is written from your memories — her name, the phrase she has said to you your whole life, the thing she does that you did not notice until you moved out.',
       'It is not a card and not a bunch of flowers that die in a week. It is a recording she can play again in five years.',
@@ -253,6 +280,9 @@ export const OCCASION_SEO: Record<OccasionSlug, OccasionSeo> = {
     metaTitle: 'Custom Graduation Song Gift, Personalized',
     metaDescription:
       'An original graduation song written about how hard they worked to get here. Two versions to preview, MP3 download, gift reveal page. From $20.',
+    askedAs: 'What is a good graduation gift?',
+    quickAnswer:
+      'A custom graduation song from AdoreYou. Most graduation gifts are practical — a watch, a suitcase, money toward the next thing — and this one does the other job: it says out loud what the last four years actually cost them, and that somebody was watching. The prompts pull for the arc rather than the achievement, the mood defaults to triumphant, and you pick from sixteen genres. $20 USD, ready in minutes, and the MP3 is yours to keep and to play at the party.',
     intro: [
       'Graduation gifts are mostly practical — a watch, a suitcase, money toward the next thing. A song does the other job: it says out loud what the last four years actually cost them, and that somebody was watching the whole time.',
       'Written from your answers about who they were before this and who they are walking out of it.',
@@ -268,7 +298,7 @@ export const OCCASION_SEO: Record<OccasionSlug, OccasionSeo> = {
       },
       {
         heading: 'Play it at the party',
-        body: 'You own the MP3, so it can go on at the dinner, in the car on the way home, or as the thing that plays while everyone is still standing around in gowns.',
+        body: 'The MP3 is yours to keep and to play, so it can go on at the dinner, in the car on the way home, or as the thing that plays while everyone is still standing around in gowns.',
       },
     ],
     lyricExample: {
@@ -300,6 +330,9 @@ export const OCCASION_SEO: Record<OccasionSlug, OccasionSeo> = {
     metaTitle: 'Memorial Song — Custom Tribute In Memory',
     metaDescription:
       'A gentle custom memorial song written from your memories of them — a tribute keepsake for a funeral, anniversary, or remembrance. From $20.',
+    askedAs: 'What is a meaningful memorial or remembrance gift for a grieving family?',
+    quickAnswer:
+      'A custom memorial song from AdoreYou. The prompts ask gentle, concrete questions — what they taught you, what you always said to each other, the place or smell that was simply them — never the circumstances of the loss, and the mood defaults to bittersweet. $20 USD, and the MP3 is yours to keep, so it can be played at a service, a wake, or years later on a death anniversary. You read and edit every line before anything is sung.',
     intro: [
       'Grief runs out of formats quickly. There are only so many photographs and only so many ways to say the same sentence at a service. A memorial song gives the memories somewhere to go, and gives everyone else something to sit with.',
       'Written from what you remember, in a mood that stays gentle unless you ask it not to.',
@@ -347,6 +380,9 @@ export const OCCASION_SEO: Record<OccasionSlug, OccasionSeo> = {
     metaTitle: 'Custom Song For A Friend — Friendship Gift',
     metaDescription:
       'An original friendship song built from your inside jokes and shared history — a personalized gift for a best friend. MP3 download. From $20.',
+    askedAs: 'What is a good gift for a friend, or for Friendship Day?',
+    quickAnswer:
+      'A custom friendship song from AdoreYou, built from your inside jokes and shared history rather than from a shelf. The friendship prompts skew funny on purpose — the joke that will never not be funny, their most annoying habit — so the song can be 80 percent bit and 20 percent sincerity, which is how these actually land. $20 USD, a few minutes to make, and it arrives as a link plus a 4-digit code you can drop into a group chat with no explanation.',
     intro: [
       'Friendships get the least ceremony of any relationship that matters. No anniversary, no card aisle, no day when someone is supposed to say the thing. A friendship song is a way of saying it without having to say it in person, which for most friendships is the correct format.',
       'Built from the inside jokes, the incident nobody outside the group would understand, and the years of low-grade daily loyalty.',
@@ -394,6 +430,9 @@ export const OCCASION_SEO: Record<OccasionSlug, OccasionSeo> = {
     metaTitle: "Valentine's Day Song — Custom Love Song Gift",
     metaDescription:
       "A custom Valentine's Day song written from your own story — an original love song for your girlfriend, boyfriend, wife or husband. From $20.",
+    askedAs: "What is a good Valentine's Day gift that is not flowers and chocolate?",
+    quickAnswer:
+      "A custom Valentine's Day song from AdoreYou — an original love song built from your actual relationship, not somebody else's. It costs $20 USD, less than the dinner, and it does not wilt by Thursday. The prompts ask what you noticed and when you knew, so they work at four months and at forty years. Nothing ships and nothing queues, so ordering it on the 14th at lunchtime still works: the song renders in minutes as an MP3 plus a reveal page with a 4-digit code.",
     intro: [
       'Every love song they have ever heard was written about somebody else. This one is not. A custom Valentine’s Day song is built from your actual relationship — the way you met, the thing you always say, the habit of theirs you would not change.',
       'It costs less than dinner and it does not wilt by Thursday.',
@@ -441,6 +480,9 @@ export const OCCASION_SEO: Record<OccasionSlug, OccasionSeo> = {
     metaTitle: 'Custom Love Song, No Occasion Needed — Song Gift',
     metaDescription:
       'An original song for someone you love, with no occasion attached. Written from your memories, recorded in minutes, MP3 download. From $20.',
+    askedAs: 'What is a good surprise gift for no reason, on an ordinary day?',
+    quickAnswer:
+      'A custom song from AdoreYou with no occasion attached. On a birthday a gift gets measured against the occasion; on a Wednesday in March it is measured against nothing, so the same $20 song is a bigger gesture when there was no reason to make it. You pick the relationship yourself — partner, parent, sibling, or a friend you have been meaning to say something to for six years — and the private reveal page with its 4-digit code means you can send a link with no explanation and let them open it themselves.',
     intro: [
       'The best gifts arrive on days nobody was expecting anything. No birthday, no anniversary, no date circled on a calendar — just a song about them, sent on a Tuesday, because they should hear it.',
       'It also removes the hardest part of gifting, which is timing. There is nothing to be late for.',
@@ -488,6 +530,9 @@ export const OCCASION_SEO: Record<OccasionSlug, OccasionSeo> = {
     metaTitle: 'Custom Thank You Song — Personalized Gift',
     metaDescription:
       'An original thank-you song written from what they actually did for you — for a teacher, mentor, nurse, or friend. MP3 download. From $20.',
+    askedAs: 'What is a good thank-you gift for a teacher, mentor, or nurse?',
+    quickAnswer:
+      'A custom thank-you song from AdoreYou, written from what that person specifically did — the sentence they said after class, the week they noticed something was wrong, the shift they covered without mentioning it. Teachers get a great many mugs; almost none of them find out which thing they said turned out to matter. $20 USD, ready in a few minutes, delivered as an MP3 plus a link and a 4-digit code, which is a low-pressure way to hand someone a large feeling with no speech and nothing to react to in front of other people.',
     intro: [
       'Some debts are too specific for a card. The teacher who noticed, the friend who showed up during the worst month, the colleague who covered for you without ever mentioning it. A thank-you song has room for what actually happened, which is the part that makes it count.',
       'You describe what they did. The lyrics say it back properly.',

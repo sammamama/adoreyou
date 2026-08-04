@@ -12,8 +12,10 @@ import Wordmark from '@/components/Wordmark';
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const LINKS = [
+  { href: '/gift-ideas', label: 'Gift ideas' },
   { href: '/how-it-works', label: 'How it works' },
   { href: '/pricing', label: 'Pricing' },
+  { href: '/faq', label: 'FAQ' },
   { href: '/my-songs', label: 'Your songs' },
 ];
 
@@ -35,7 +37,7 @@ export default function Navbar() {
       <div className="mx-auto flex w-full max-w-4xl items-center justify-between gap-4 rounded-full border border-white/60 bg-white/55 py-2 pl-6 pr-2 shadow-[0_8px_32px_rgba(28,25,23,0.08)] backdrop-blur-xl">
         <Wordmark className="text-xl" />
 
-        <div className="hidden items-center gap-6 text-sm text-ink/70 sm:flex">
+        <div className="hidden items-center gap-6 text-sm text-ink/70 md:flex">
           {LINKS.map((link) => (
             <Link
               key={link.href}
@@ -60,7 +62,7 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink/70 transition-colors duration-200 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink/70 transition-colors duration-200 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
           >
             <svg
               viewBox="0 0 24 24"
@@ -106,7 +108,7 @@ export default function Navbar() {
                 : { opacity: 0, y: -8, filter: 'blur(10px)' }
             }
             transition={{ duration: 0.3, ease }}
-            className="mx-auto mt-2 w-full max-w-4xl rounded-3xl border border-white/60 bg-white/55 p-2 shadow-[0_8px_32px_rgba(28,25,23,0.08)] backdrop-blur-xl sm:hidden"
+            className="mx-auto mt-2 w-full max-w-4xl rounded-3xl border border-white/60 bg-white/55 p-2 shadow-[0_8px_32px_rgba(28,25,23,0.08)] backdrop-blur-xl md:hidden"
           >
             {LINKS.map((link) => (
               <Link

@@ -42,9 +42,13 @@ const SECTIONS = [
           Upon payment, we grant you a worldwide, perpetual, non-exclusive,
           royalty-free license to use, reproduce, and distribute your
           purchased song for personal, non-commercial purposes, including
-          gifting, sharing, and public posting attributed to yourself.
-          Commercial exploitation (synchronization, monetized distribution,
-          resale, streaming-platform release) is not licensed.
+          gifting, sharing, public posting attributed to yourself, and playing
+          the song at your own private events (a wedding, a memorial service, a
+          birthday or graduation party), whether you play it yourself or hand
+          it to a DJ, band, or venue to play on your behalf. Commercial
+          exploitation (synchronization, monetized distribution, resale,
+          streaming-platform release, or performance at a ticketed or otherwise
+          revenue-generating event) is not licensed.
         </p>
         <p className="mt-3">
           You acknowledge that AI-generated audio may not constitute

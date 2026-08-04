@@ -4,7 +4,8 @@
 // payload.
 
 import Link from 'next/link';
-import { HOME_FAQS } from '@/lib/home-content';
+import FaqAccordion from '@/components/FaqAccordion';
+import { HOME_FAQ_PREVIEW } from '@/lib/home-content';
 import { OCCASIONS } from '@/lib/occasions';
 
 export default function HomeContent() {
@@ -70,14 +71,13 @@ export default function HomeContent() {
         <h2 className="font-serif text-3xl sm:text-4xl">
           Common <span className="italic text-accent">questions</span>
         </h2>
-        <dl className="mt-8 max-w-3xl space-y-6">
-          {HOME_FAQS.map((faq) => (
-            <div key={faq.q} className="border-b border-ink/10 pb-6">
-              <dt className="font-serif text-xl">{faq.q}</dt>
-              <dd className="mt-2 leading-relaxed text-ink/70">{faq.a}</dd>
-            </div>
-          ))}
-        </dl>
+        <FaqAccordion items={HOME_FAQ_PREVIEW} />
+        <Link
+          href="/faq"
+          className="mt-6 inline-block text-sm underline underline-offset-4 transition-colors duration-200 hover:text-accent"
+        >
+          Read every question
+        </Link>
       </section>
     </div>
   );

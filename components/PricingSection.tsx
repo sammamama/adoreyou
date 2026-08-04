@@ -6,23 +6,9 @@
 
 import { motion, useReducedMotion } from 'motion/react';
 import Button from '@/components/ui/Button';
+import { ADDONS, INCLUDED } from '@/lib/pricing';
 
 const ease = [0.22, 1, 0.36, 1] as const;
-
-const INCLUDED = [
-  'Original lyrics written from your memories',
-  'A full studio-quality song',
-  'Two versions to preview — keep your favorite',
-  'MP3 download, yours forever',
-  'A gift reveal page with its own access code',
-];
-
-const ADDONS = [
-  { name: '3 verses', price: '+$9.99', note: 'an extra verse, a longer song' },
-  { name: '4 verses', price: '+$12.99', note: 'the fullest version of their story' },
-  { name: 'Keep every version', price: '+$5.99', note: 'unlock all the takes we render' },
-  { name: 'New genre', price: '+$12.99', note: 'same lyrics, reimagined in a fresh style' },
-];
 
 export default function PricingSection() {
   const reduced = useReducedMotion();
