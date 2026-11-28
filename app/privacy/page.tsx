@@ -53,12 +53,30 @@ const SECTIONS = [
     title: 'Why we collect it',
     body: (
       <p>
-        Everything above exists for one reason: to make your song and deliver
-        it. Your prompt answers become lyrics, your email gets you your song
-        and lets you sign in without a password, and the recipient&rsquo;s
-        details are used once — to deliver their gift. We don&rsquo;t use your
-        data for advertising, we don&rsquo;t build profiles, and we never sell
-        it to anyone.
+        Everything above exists to make your song and deliver it. Your prompt
+        answers become lyrics, your email gets you your song and lets you sign
+        in without a password, and the recipient&rsquo;s details are used once
+        — to deliver their gift. We don&rsquo;t build profiles, we don&rsquo;t
+        share your data with advertisers, and we never sell it to anyone.
+      </p>
+    ),
+  },
+  {
+    title: 'Emails from us',
+    body: (
+      <p>
+        If you&rsquo;ve started or bought a song, we may occasionally email you
+        about it — to ask how it went, or to share an offer or something new.
+        Not often, and never from a list we bought. Don&rsquo;t want them?
+        Reply &ldquo;stop&rdquo; to any of these emails, or write to{' '}
+        <a
+          href="mailto:hello@adoreyou.app"
+          className="underline underline-offset-4 text-accent"
+        >
+          hello@adoreyou.app
+        </a>
+        , and you won&rsquo;t hear from us again except about songs you buy.
+        People who receive a song as a gift never get these emails.
       </p>
     ),
   },
@@ -201,7 +219,7 @@ export default function PrivacyPage() {
         <h1 className="font-serif text-4xl sm:text-5xl">
           Privacy <span className="italic text-accent">policy</span>
         </h1>
-        <p className="mt-4 text-sm text-ink/40">Last updated: July 12, 2026</p>
+        <p className="mt-4 text-sm text-ink/40">Last updated: November 28, 2026</p>
         <p className="mt-6 leading-relaxed text-ink/60">
           AdoreYou turns your memories into songs. That means you trust us with
           personal things — stories about people you love, their names, your

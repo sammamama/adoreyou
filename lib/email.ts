@@ -136,6 +136,7 @@ export async function sendSongReadyEmail(opts: {
 }) {
   const accent = accentFor(opts.occasion);
   const songLink = `${appUrl()}/song/${opts.songId}`;
+  const feedbackLink = `${appUrl()}/feedback?song=${opts.songId}`;
   const mySongsLink = opts.accountEmail
     ? `${appUrl()}/api/auth/magic?token=${signMagicToken(opts.accountEmail)}`
     : `${appUrl()}/my-songs`;
@@ -152,6 +153,8 @@ export async function sendSongReadyEmail(opts: {
     ${heading(`Gift it to your <em style="font-style: italic;">person</em>`)}
     ${paragraph(`Every song includes one free gift — a beautiful reveal page made just for ${name}, protected by their own access code.`)}
     <div style="margin: 24px 0 8px;">${button(songLink, `Gift it to ${name}`, '#1C1917')}</div>
+    <hr style="border: none; border-top: 1px solid #f5f0ee; margin: 28px 0;" />
+    ${paragraph(`How did we do? <a href="${feedbackLink}" style="color: ${accent};">Tell us in a minute</a> — we read every note.`)}
   `);
 
   const text = [
@@ -163,6 +166,8 @@ export async function sendSongReadyEmail(opts: {
     `All your songs (signs you in automatically): ${mySongsLink}`,
     ``,
     `Every song includes one free gift — create ${opts.recipientName}'s reveal page from your song page.`,
+    ``,
+    `How did we do? Tell us: ${feedbackLink}`,
   ].join('\n');
 
   await send({

@@ -34,7 +34,8 @@ model Song {
   stripeSessionId String?
   createdAt       DateTime   @default(now())
 
-  gifts Gift[]
+  gifts    Gift[]
+  feedback Feedback[]
 
   @@map("songs")
 }
@@ -66,6 +67,20 @@ model StripeEvent {
   createdAt DateTime @default(now())
 
   @@map("stripe_events")
+}
+
+// User-submitted feedback — from the Song Ready page (songId set) or the
+// public /feedback page (songId optional via ?song=).
+model Feedback {
+  id         String   @id @default(cuid())
+  songId     String?  @unique // one feedback per song (anti-spam)
+  ratings    Json     @default("{}") // { [FEEDBACK_ITEMS key]: 1-5 }
+  experience String? // free text
+  createdAt  DateTime @default(now())
+
+  song Song? @relation(fields: [songId], references: [id], onDelete: SetNull)
+
+  @@map("feedback")
 }
 
 model LoginCode {

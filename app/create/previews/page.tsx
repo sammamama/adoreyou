@@ -31,12 +31,27 @@ export default function PreviewsPage() {
 
   const songId = useDraftStore((s) => s.songId);
   const recipientName = useDraftStore((s) => s.recipientName);
+  const update = useDraftStore((s) => s.update);
 
   const [hydrated, setHydrated] = useState(false);
   const [song, setSong] = useState<SongData | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => setHydrated(true), []);
+
+  // ?song=<id> (e.g. from a follow-up email) — resume that song even when
+  // the local draft is gone or belongs to another song. Upsell flags from a
+  // stale draft can't vouch for this order, so they're dropped.
+  useEffect(() => {
+    const urlSongId = new URLSearchParams(window.location.search).get('song');
+    if (!urlSongId || urlSongId === useDraftStore.getState().songId) return;
+    update({
+      songId: urlSongId,
+      selectedTrackId: null,
+      keepEveryVersion: false,
+      regenGenre: null,
+    });
+  }, [update]);
 
   // Poll until the song leaves `generating`.
   useEffect(() => {

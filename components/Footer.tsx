@@ -64,6 +64,9 @@ export default function Footer() {
           <Link href="/my-songs" className={linkClass}>
             Find my songs
           </Link>
+          <Link href="/feedback" className={linkClass}>
+            Feedback
+          </Link>
         </span>
       </div>
     </footer>

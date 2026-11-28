@@ -13,8 +13,10 @@ import { motion, useReducedMotion } from 'motion/react';
 import Wordmark from '@/components/Wordmark';
 import { useParams, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState } from 'react';
+import FeedbackForm from '@/components/FeedbackForm';
 import GiftModal, { GiftShareBox } from '@/components/GiftModal';
 import ProcessingView from '@/components/ProcessingView';
+import PurchaseTracker from '@/components/PurchaseTracker';
 import SongPlayer from '@/components/SongPlayer';
 import Button from '@/components/ui/Button';
 import { getOccasion } from '@/lib/occasions';
@@ -354,6 +356,7 @@ function SongPageInner() {
       </header>
 
       <main className="mx-auto w-full max-w-2xl flex-1 px-6 pb-32">
+        <PurchaseTracker sessionId={searchParams.get('session_id')} paid={paid} />
         {error && (
           <motion.div {...entrance(0)} className="mt-10" role="alert">
             <p className="text-ink/60">{error}</p>
@@ -564,6 +567,15 @@ function SongPageInner() {
                           </ul>
                         </div>
                       )}
+                    </div>
+                  </motion.section>
+
+                  <motion.section {...entrance(0.28)} className="mt-12">
+                    <h2 className="font-serif text-2xl">
+                      How did we <span className="italic text-accent">do</span>?
+                    </h2>
+                    <div className="mt-4">
+                      <FeedbackForm songId={song.id} />
                     </div>
                   </motion.section>
 
